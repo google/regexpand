@@ -328,7 +328,7 @@ func appendRune(dst []byte, r byte) []byte {
 
 	// Handle non-graphic characters, such as " " or \t.
 	if r < ' ' {
-		return append(dst, '\\', 'x', '0', hex[byte(r)])
+		return append(dst, '\\', 'x', hex[r>>4], hex[r&0x0f])
 	}
 
 	switch r {
