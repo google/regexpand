@@ -248,6 +248,11 @@ func TestASCIIRange(t *testing.T) {
 			regex: `\x00`,
 			want:  `[\x00]`,
 		},
+		{
+			name:  "control chars",
+			regex: `[\x10-\x1f]`,
+			want:  `[\x10-\x1f]`,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			set, ok := ASCIIRange(tc.regex)
